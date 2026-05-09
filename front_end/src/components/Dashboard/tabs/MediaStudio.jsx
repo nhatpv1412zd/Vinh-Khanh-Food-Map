@@ -2,7 +2,7 @@ import React, { useState, useRef } from "react";
 import axios from "axios";
 import { 
   Search, Mic, Languages, Play, Square, 
-  Sparkles, CheckCircle2, ChevronRight, Music, AlertCircle 
+  Sparkles, CheckCircle2, ChevronRight, Music, AlertCircle, Save 
 } from "lucide-react";
 import { API_URL, LANGUAGES, defaultRest } from "../../../config/constants";
 
@@ -73,11 +73,21 @@ export default function MediaStudio({ user, restaurants, fetchRestaurants }) {
 
   const handleEditClick = (rest) => {
     setEditingId(rest.id);
-    const editState = { ...defaultRest };
-    Object.keys(defaultRest).forEach((k) => {
-      if (rest[k] !== undefined && rest[k] !== null) editState[k] = rest[k];
-    });
-    setNewRest(editState);
+    setNewRest(rest);
+  };
+
+  const handleSaveMedia = async () => {
+    if (!editingId) return;
+    try {
+      const res = await axios.put(`${API_URL}/api/restaurants/${editingId}`, newRest);
+      if (res.data.error) alert("Lỗi lưu: " + res.data.error);
+      else {
+        alert("Đã lưu thành công các thay đổi Audio và Dịch thuật!");
+        fetchRestaurants(); 
+      }
+    } catch (err) {
+      alert("Lỗi kết nối khi lưu!");
+    }
   };
 
   const displayedRestaurants =
@@ -151,16 +161,25 @@ export default function MediaStudio({ user, restaurants, fetchRestaurants }) {
                   <p className="text-sm text-slate-500">Chọn ngôn ngữ mục tiêu và soạn kịch bản</p>
                 </div>
                 
-                <button
-                  onClick={autoGenerateContent}
-                  disabled={isGeneratingAll}
-                  className={`flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-white transition-all shadow-lg active:scale-95 ${
-                    isGeneratingAll ? "bg-slate-400" : "bg-gradient-to-r from-blue-600 to-blue-500 shadow-blue-200 hover:shadow-blue-300"
-                  }`}
-                >
-                  {isGeneratingAll ? <Sparkles className="animate-spin" size={18} /> : <Languages size={18} />}
-                  {isGeneratingAll ? "Đang dịch..." : "Dịch Đa Ngôn Ngữ"}
-                </button>
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    onClick={autoGenerateContent}
+                    disabled={isGeneratingAll}
+                    className={`flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-white transition-all shadow-lg active:scale-95 ${
+                      isGeneratingAll ? "bg-slate-400" : "bg-gradient-to-r from-blue-600 to-blue-500 shadow-blue-200 hover:shadow-blue-300"
+                    }`}
+                  >
+                    {isGeneratingAll ? <Sparkles className="animate-spin" size={18} /> : <Languages size={18} />}
+                    {isGeneratingAll ? "Đang dịch..." : "Dịch Đa Ngôn Ngữ"}
+                  </button>
+                  <button
+                    onClick={handleSaveMedia}
+                    className="flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-white transition-all shadow-lg active:scale-95 bg-emerald-500 shadow-emerald-200 hover:bg-emerald-600"
+                  >
+                    <Save size={18} />
+                    Lưu Thay Đổi
+                  </button>
+                </div>
               </div>
 
               {/* BỘ CHỌN NGÔN NGỮ (CHIPS) */}
