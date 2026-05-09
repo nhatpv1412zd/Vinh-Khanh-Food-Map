@@ -82,6 +82,8 @@ export default function RestaurantManager({
     ? restaurants.filter(r => r.owner_id === user.id) 
     : restaurants;
 
+  const ownersList = usersList?.filter(u => u.role === 'owner') || [];
+
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
       
@@ -143,6 +145,22 @@ export default function RestaurantManager({
                 onChange={e=>setNewRest({...newRest, specialty_dish: e.target.value})} 
               />
             </div>
+
+            {user?.role === 'admin' && (
+              <div className="space-y-2">
+                <label className="text-xs font-black text-slate-400 uppercase ml-1">Chủ Quán (Owner)</label>
+                <select 
+                  className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-500 outline-none transition-all font-medium text-slate-700"
+                  value={newRest.owner_id || ""} 
+                  onChange={e => setNewRest({...newRest, owner_id: e.target.value ? parseInt(e.target.value) : null})} 
+                >
+                  <option value="">-- Thuộc hệ thống (Không có chủ) --</option>
+                  {ownersList.map(o => (
+                    <option key={o.id} value={o.id}>{o.username} {o.package_name ? `(${o.package_name})` : ''}</option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             <button 
               type="submit" 

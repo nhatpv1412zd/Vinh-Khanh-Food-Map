@@ -237,7 +237,7 @@ def get_online_count():
         cursor = conn.cursor()
         
         # Đếm User online
-        cursor.execute("SELECT COUNT(*) FROM users WHERE last_active > CURRENT_TIMESTAMP - INTERVAL '30 seconds'")
+        cursor.execute("SELECT COUNT(*) FROM users WHERE last_active > CURRENT_TIMESTAMP - INTERVAL '30 seconds' AND role NOT IN ('admin', 'owner')")
         user_count = cursor.fetchone()[0]
         
         # Đếm Khách vãng lai online
