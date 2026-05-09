@@ -237,17 +237,17 @@ def get_online_count():
         cursor = conn.cursor()
         
         # Đếm User online
-        cursor.execute("SELECT COUNT(*) FROM users WHERE last_active > CURRENT_TIMESTAMP - INTERVAL '60 seconds'")
+        cursor.execute("SELECT COUNT(*) FROM users WHERE last_active > CURRENT_TIMESTAMP - INTERVAL '30 seconds'")
         user_count = cursor.fetchone()[0]
         
         # Đếm Khách vãng lai online
-        cursor.execute("SELECT COUNT(*) FROM guest_sessions WHERE last_active > CURRENT_TIMESTAMP - INTERVAL '60 seconds'")
+        cursor.execute("SELECT COUNT(*) FROM guest_sessions WHERE last_active > CURRENT_TIMESTAMP - INTERVAL '30 seconds'")
         guest_count = cursor.fetchone()[0]
         
         cursor.close()
         conn.close()
         
-        # Trả về tổng cộng
+        # Trả về tổng cộngf
         return {"online_count": user_count + guest_count}
     except Exception as e:
         return {"online_count": 0}
