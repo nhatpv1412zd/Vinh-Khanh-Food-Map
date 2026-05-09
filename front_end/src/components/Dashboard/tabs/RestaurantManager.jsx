@@ -62,6 +62,22 @@ export default function RestaurantManager({
     } catch (err) { alert("Lỗi máy chủ!"); }
   };
 
+  const handleDeleteRestaurant = async (id) => {
+    if (!window.confirm("Bạn có chắc chắn muốn xóa quán ăn này?")) return;
+    try {
+      const res = await axios.delete(`${API_URL}/api/restaurants/${id}`);
+      if (res.data.error) alert("Lỗi: " + res.data.error);
+      else {
+        alert("Đã xóa quán ăn!");
+        fetchRestaurants();
+        if (editingId === id) {
+          setEditingId(null);
+          setNewRest({...defaultRest});
+        }
+      }
+    } catch (err) { alert("Lỗi máy chủ!"); }
+  };
+
   const displayedRestaurants = user?.role === 'owner' 
     ? restaurants.filter(r => r.owner_id === user.id) 
     : restaurants;
@@ -223,6 +239,13 @@ export default function RestaurantManager({
                       title="Xuất mã QR"
                     >
                       <QrCode size={16} />
+                    </button>
+                    <button 
+                      onClick={() => handleDeleteRestaurant(rest.id)} 
+                      className="p-2.5 bg-red-50 text-red-600 rounded-xl hover:bg-red-600 hover:text-white transition-all shadow-sm"
+                      title="Xóa"
+                    >
+                      <Trash2 size={16} />
                     </button>
                   </td>
                 </tr>

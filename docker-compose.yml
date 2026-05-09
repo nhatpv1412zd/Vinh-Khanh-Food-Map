@@ -42,11 +42,10 @@ services:
     depends_on:
       - backend
     environment:
-      # ✨ ĐÃ THÊM: Giúp Vite/React nhận diện file thay đổi qua Docker (Cực kỳ quan trọng trên Windows)
+      # Giúp Vite/React nhận diện file thay đổi qua Docker (Cực kỳ quan trọng trên Windows)
       - CHOKIDAR_USEPOLLING=true 
       - WATCHPACK_POLLING=true
-      
-    # ✨ ĐÃ THÊM: Đồng bộ code Frontend
+    # Đồng bộ code Frontend
     volumes:
       - ./front_end:/app
       - /app/node_modules # Mẹo: Giữ nguyên thư viện bên trong Docker, không cho máy ảo ghi đè ra ngoài
