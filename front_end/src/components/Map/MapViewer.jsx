@@ -252,9 +252,14 @@ export default function MapViewer({
                     <h3 className="font-black text-slate-800 m-0 text-base leading-tight">{rest.name}</h3>
                   </div>
                   
-                  <p className="text-slate-500 italic text-xs mb-4 px-1 leading-relaxed">
+                  <p className="text-slate-500 italic text-xs mb-2 px-1 leading-relaxed">
                     "{rest.specialty_dish}"
                   </p>
+                  
+                  <div className="text-slate-600 text-xs mb-4 px-1 max-h-32 overflow-y-auto leading-relaxed text-justify">
+                    {language === 'vi' ? rest.description : (rest[`description_${language}`] || rest.description)}
+                  </div>
+
                   
                   <button 
                     onClick={() => handlePlayAudioForUser(rest)}
